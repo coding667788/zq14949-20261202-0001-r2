@@ -1,0 +1,718 @@
+{
+  "verdicts": [
+    {
+      "event_seq": 1,
+      "credential_id": "CR-01",
+      "code": "OK_FIRST",
+      "reason": "首次登记观察，计数 100。",
+      "before_hash": "sha256:da2fca1d57f0e38b",
+      "after_hash": "sha256:1cd80422c228919e",
+      "state_mutated": true,
+      "evidence": {
+        "rule": "R2",
+        "fields": {
+          "from": null,
+          "to": 100
+        }
+      },
+      "actual_advance": {
+        "from": null,
+        "to": 100
+      }
+    },
+    {
+      "event_seq": 2,
+      "credential_id": "CR-01",
+      "code": "OK_ADVANCE",
+      "reason": "可靠设备严格前进 100 -> 135。",
+      "before_hash": "sha256:1cd80422c228919e",
+      "after_hash": "sha256:748efa83a71ed2e4",
+      "state_mutated": true,
+      "evidence": {
+        "rule": "R2",
+        "fields": {
+          "from": 100,
+          "to": 135
+        }
+      },
+      "actual_advance": {
+        "from": 100,
+        "to": 135
+      }
+    },
+    {
+      "event_seq": 3,
+      "credential_id": "CR-01",
+      "code": "OK_REREAD",
+      "reason": "同一挑战 ch-0102 的重读，仅确认原裁决 OK_ADVANCE，不产生第二次推进。",
+      "before_hash": "sha256:748efa83a71ed2e4",
+      "after_hash": "sha256:748efa83a71ed2e4",
+      "state_mutated": false,
+      "evidence": {
+        "rule": "R4",
+        "fields": {
+          "challenge_id": "ch-0102",
+          "original_verdict": "OK_ADVANCE",
+          "counter": 135
+        }
+      },
+      "actual_advance": null
+    },
+    {
+      "event_seq": 4,
+      "credential_id": "CR-01",
+      "code": "QUARANTINE_CLONE_REVERSED",
+      "reason": "计数倒退，克隆疑点；断言隔离，状态不变。",
+      "before_hash": "sha256:748efa83a71ed2e4",
+      "after_hash": "sha256:748efa83a71ed2e4",
+      "state_mutated": false,
+      "evidence": {
+        "rule": "R2",
+        "fields": {
+          "baseline": 135,
+          "observed_counter": 90,
+          "trusted_challenge_seq": 3
+        }
+      },
+      "actual_advance": null
+    },
+    {
+      "event_seq": 5,
+      "credential_id": "CR-01",
+      "code": "OK_ADVANCE",
+      "reason": "可靠设备严格前进 135 -> 160。",
+      "before_hash": "sha256:748efa83a71ed2e4",
+      "after_hash": "sha256:544cb75fa0b00427",
+      "state_mutated": true,
+      "evidence": {
+        "rule": "R2",
+        "fields": {
+          "from": 135,
+          "to": 160
+        }
+      },
+      "actual_advance": {
+        "from": 135,
+        "to": 160
+      }
+    },
+    {
+      "event_seq": 6,
+      "credential_id": "CR-01",
+      "code": "OK_RESET",
+      "reason": "重置票批准，开启新代次 CR-01-g2-b0；旧代计数原样归档，仍可历史复查。",
+      "before_hash": "sha256:544cb75fa0b00427",
+      "after_hash": "sha256:9c9efdf5cab8e1ab",
+      "state_mutated": true,
+      "evidence": {
+        "rule": "R7",
+        "fields": {
+          "ticket_id": "T-01",
+          "old_credential_id": "CR-01",
+          "old_generation": 1,
+          "new_registration_id": "CR-01-R1",
+          "archived_generation": 1,
+          "new_bucket": "CR-01-g2-b0"
+        }
+      },
+      "actual_advance": null
+    },
+    {
+      "event_seq": 7,
+      "credential_id": "CR-01-R1",
+      "code": "REJECT_FORBIDDEN_DOWNGRADE",
+      "reason": "设备仍处克隆疑点，禁止反向降为永不计数以掩盖冲突，状态不变。",
+      "before_hash": "sha256:9c9efdf5cab8e1ab",
+      "after_hash": "sha256:9c9efdf5cab8e1ab",
+      "state_mutated": false,
+      "evidence": {
+        "rule": "R3",
+        "fields": {
+          "current_class": "reliable",
+          "requested_class": "never_count",
+          "open_clone_flag": true
+        }
+      },
+      "actual_advance": null
+    },
+    {
+      "event_seq": 9,
+      "credential_id": "CR-02",
+      "code": "OK_REORDERED",
+      "reason": "接收反序 [8, 9]，按可信挑战号重建为 [9, 8]；本断言位于重建链第 1 位，实际递增 180 -> 205。",
+      "before_hash": "sha256:0ff42c5ea83b0e16",
+      "after_hash": "sha256:0b421ac209c90dca",
+      "state_mutated": true,
+      "evidence": {
+        "rule": "R5",
+        "fields": {
+          "received_order": [
+            8,
+            9
+          ],
+          "rebuilt_order_by_challenge": [
+            {
+              "event_seq": 9,
+              "challenge_seq": 1,
+              "counter": 205
+            },
+            {
+              "event_seq": 8,
+              "challenge_seq": 2,
+              "counter": 230
+            }
+          ],
+          "baseline": 180,
+          "position_in_rebuilt_chain": 1
+        }
+      },
+      "actual_advance": {
+        "event_seq": 9,
+        "challenge_seq": 1,
+        "from": 180,
+        "to": 205
+      }
+    },
+    {
+      "event_seq": 8,
+      "credential_id": "CR-02",
+      "code": "OK_REORDERED",
+      "reason": "接收反序 [8, 9]，按可信挑战号重建为 [9, 8]；本断言位于重建链第 2 位，实际递增 205 -> 230。",
+      "before_hash": "sha256:0b421ac209c90dca",
+      "after_hash": "sha256:cbc344986498b7b4",
+      "state_mutated": true,
+      "evidence": {
+        "rule": "R5",
+        "fields": {
+          "received_order": [
+            8,
+            9
+          ],
+          "rebuilt_order_by_challenge": [
+            {
+              "event_seq": 9,
+              "challenge_seq": 1,
+              "counter": 205
+            },
+            {
+              "event_seq": 8,
+              "challenge_seq": 2,
+              "counter": 230
+            }
+          ],
+          "baseline": 180,
+          "position_in_rebuilt_chain": 2
+        }
+      },
+      "actual_advance": {
+        "event_seq": 8,
+        "challenge_seq": 2,
+        "from": 205,
+        "to": 230
+      }
+    },
+    {
+      "event_seq": 10,
+      "credential_id": "CR-03",
+      "code": "OK_ZERO",
+      "reason": "永不计数设备的合法零观察，无推进。",
+      "before_hash": "sha256:10d774d4bbd488a4",
+      "after_hash": "sha256:10d774d4bbd488a4",
+      "state_mutated": false,
+      "evidence": {
+        "rule": "R3",
+        "fields": {
+          "observed_counter": 0
+        }
+      },
+      "actual_advance": null
+    },
+    {
+      "event_seq": 11,
+      "credential_id": "CR-03",
+      "code": "QUARANTINE_NEVER_COUNT_POSITIVE",
+      "reason": "永不计数设备出现正值，矛盾；断言隔离，状态不变。",
+      "before_hash": "sha256:10d774d4bbd488a4",
+      "after_hash": "sha256:10d774d4bbd488a4",
+      "state_mutated": false,
+      "evidence": {
+        "rule": "R3",
+        "fields": {
+          "observed_counter": 7,
+          "required": 0,
+          "device_class": "never_count"
+        }
+      },
+      "actual_advance": null
+    },
+    {
+      "event_seq": 12,
+      "credential_id": "CR-03",
+      "code": "OK_ZERO",
+      "reason": "永不计数设备的合法零观察，无推进。",
+      "before_hash": "sha256:10d774d4bbd488a4",
+      "after_hash": "sha256:10d774d4bbd488a4",
+      "state_mutated": false,
+      "evidence": {
+        "rule": "R3",
+        "fields": {
+          "observed_counter": 0
+        }
+      },
+      "actual_advance": null
+    },
+    {
+      "event_seq": 13,
+      "credential_id": "CR-04",
+      "code": "OK_FIRST",
+      "reason": "首次登记观察，计数 50。",
+      "before_hash": "sha256:26cd86d49eb66c25",
+      "after_hash": "sha256:103bb7e571285b4f",
+      "state_mutated": true,
+      "evidence": {
+        "rule": "R2",
+        "fields": {
+          "from": null,
+          "to": 50
+        }
+      },
+      "actual_advance": {
+        "from": null,
+        "to": 50
+      }
+    },
+    {
+      "event_seq": 14,
+      "credential_id": "CR-04",
+      "code": "PENDING_UNBOUND",
+      "reason": "断言缺少绑定挑战号的可信顺序，暂挂待配对，未提交任何计数更新。",
+      "before_hash": "sha256:103bb7e571285b4f",
+      "after_hash": "sha256:103bb7e571285b4f",
+      "state_mutated": false,
+      "evidence": {
+        "rule": "R5",
+        "fields": {
+          "event_seq": 14,
+          "counter": 55,
+          "trusted_challenge_seq": null
+        }
+      },
+      "actual_advance": null
+    },
+    {
+      "event_seq": 15,
+      "credential_id": "CR-04",
+      "code": "FROZEN_REVIEW",
+      "reason": "事件 14 与 15 的实际顺序不可区分，冻结待复核；两条断言均不提交。",
+      "before_hash": "sha256:103bb7e571285b4f",
+      "after_hash": "sha256:103bb7e571285b4f",
+      "state_mutated": false,
+      "evidence": {
+        "rule": "R5",
+        "fields": {
+          "pair_event_seqs": [
+            14,
+            15
+          ],
+          "counters": [
+            55,
+            60
+          ],
+          "baseline": 50,
+          "reason": "两条断言均无绑定挑战号的可信顺序，无法区分实际先后"
+        }
+      },
+      "actual_advance": null
+    },
+    {
+      "event_seq": 16,
+      "credential_id": "CR-04",
+      "code": "QUARANTINE_CLONE_NON_ADVANCE",
+      "reason": "计数未严格前进，克隆疑点；断言隔离，状态不变。",
+      "before_hash": "sha256:103bb7e571285b4f",
+      "after_hash": "sha256:103bb7e571285b4f",
+      "state_mutated": false,
+      "evidence": {
+        "rule": "R2",
+        "fields": {
+          "baseline": 50,
+          "observed_counter": 50,
+          "trusted_challenge_seq": 2
+        }
+      },
+      "actual_advance": null
+    },
+    {
+      "event_seq": 17,
+      "credential_id": "CR-05",
+      "code": "OK_OPTIONAL",
+      "reason": "观察桶 CR-05-g1-b0 首次观察，计数 0，非强制计数设备接受。",
+      "before_hash": "sha256:e0aafea0047fd44a",
+      "after_hash": "sha256:6f2414c444676341",
+      "state_mutated": true,
+      "evidence": {
+        "rule": "R6",
+        "fields": {
+          "bucket_id": "CR-05-g1-b0",
+          "counter": 0
+        }
+      },
+      "actual_advance": {
+        "bucket_id": "CR-05-g1-b0",
+        "from": null,
+        "to": 0
+      }
+    },
+    {
+      "event_seq": 18,
+      "credential_id": "CR-05",
+      "code": "OK_OPTIONAL",
+      "reason": "桶 CR-05-g1-b0 内观察 0 -> 12，备份设备接受（零保持亦合法）。",
+      "before_hash": "sha256:6f2414c444676341",
+      "after_hash": "sha256:accc47f2afb5b16b",
+      "state_mutated": true,
+      "evidence": {
+        "rule": "R6",
+        "fields": {
+          "bucket_id": "CR-05-g1-b0",
+          "from": 0,
+          "to": 12
+        }
+      },
+      "actual_advance": {
+        "bucket_id": "CR-05-g1-b0",
+        "from": 0,
+        "to": 12
+      }
+    },
+    {
+      "event_seq": 19,
+      "credential_id": "CR-05",
+      "code": "OK_MIGRATION",
+      "reason": "跨设备转换批准，换观察桶 CR-05-g2-mig-T-05；旧代计数原样归档，仍可历史复查。",
+      "before_hash": "sha256:accc47f2afb5b16b",
+      "after_hash": "sha256:18ae14696148b5ea",
+      "state_mutated": true,
+      "evidence": {
+        "rule": "R7",
+        "fields": {
+          "ticket_id": "T-05",
+          "old_credential_id": "CR-05",
+          "old_generation": 1,
+          "new_registration_id": "CR-05-M1",
+          "archived_generation": 1,
+          "new_bucket": "CR-05-g2-mig-T-05"
+        }
+      },
+      "actual_advance": null
+    },
+    {
+      "event_seq": 20,
+      "credential_id": "CR-05-M1",
+      "code": "OK_OPTIONAL",
+      "reason": "观察桶 CR-05-g2-mig-T-05 首次观察，计数 0，非强制计数设备接受。",
+      "before_hash": "sha256:18ae14696148b5ea",
+      "after_hash": "sha256:b541a9379c980e34",
+      "state_mutated": true,
+      "evidence": {
+        "rule": "R6",
+        "fields": {
+          "bucket_id": "CR-05-g2-mig-T-05",
+          "counter": 0
+        }
+      },
+      "actual_advance": {
+        "bucket_id": "CR-05-g2-mig-T-05",
+        "from": null,
+        "to": 0
+      }
+    },
+    {
+      "event_seq": 21,
+      "credential_id": "CR-05-M1",
+      "code": "OK_OPTIONAL",
+      "reason": "桶 CR-05-g2-mig-T-05 内观察 0 -> 30，备份设备接受（零保持亦合法）。",
+      "before_hash": "sha256:b541a9379c980e34",
+      "after_hash": "sha256:49f6c7b98b77d415",
+      "state_mutated": true,
+      "evidence": {
+        "rule": "R6",
+        "fields": {
+          "bucket_id": "CR-05-g2-mig-T-05",
+          "from": 0,
+          "to": 30
+        }
+      },
+      "actual_advance": {
+        "bucket_id": "CR-05-g2-mig-T-05",
+        "from": 0,
+        "to": 30
+      }
+    },
+    {
+      "event_seq": 22,
+      "credential_id": "CR-05-M1",
+      "code": "OPTIONAL_DECREASE_REVIEW",
+      "reason": "桶 CR-05-g2-mig-T-05 内计数下降 30 -> 25，标记复核，状态不变。",
+      "before_hash": "sha256:49f6c7b98b77d415",
+      "after_hash": "sha256:49f6c7b98b77d415",
+      "state_mutated": false,
+      "evidence": {
+        "rule": "R6",
+        "fields": {
+          "bucket_id": "CR-05-g2-mig-T-05",
+          "from": 30,
+          "to": 25,
+          "note": "非强制计数设备桶内下降仅触发复核，不做克隆隔离"
+        }
+      },
+      "actual_advance": null
+    },
+    {
+      "event_seq": 23,
+      "credential_id": "CR-05-M1",
+      "code": "REJECT_UNAUTHORIZED_MIGRATION",
+      "reason": "重置票绑定不精确或未经批准，拒票，所有状态保持不变。",
+      "before_hash": "sha256:49f6c7b98b77d415",
+      "after_hash": "sha256:49f6c7b98b77d415",
+      "state_mutated": false,
+      "evidence": {
+        "rule": "R7",
+        "fields": {
+          "ticket_id": "T-05-BAD",
+          "binding_required": [
+            "old_credential_id",
+            "old_generation",
+            "new_registration_id"
+          ],
+          "problems": [
+            "old_generation_mismatch"
+          ]
+        }
+      },
+      "actual_advance": null
+    },
+    {
+      "event_seq": 24,
+      "credential_id": "CR-05-M1",
+      "code": "OK_OPTIONAL",
+      "reason": "桶 CR-05-g2-mig-T-05 内观察 30 -> 33，备份设备接受（零保持亦合法）。",
+      "before_hash": "sha256:49f6c7b98b77d415",
+      "after_hash": "sha256:864232cb9637fc21",
+      "state_mutated": true,
+      "evidence": {
+        "rule": "R6",
+        "fields": {
+          "bucket_id": "CR-05-g2-mig-T-05",
+          "from": 30,
+          "to": 33
+        }
+      },
+      "actual_advance": {
+        "bucket_id": "CR-05-g2-mig-T-05",
+        "from": 30,
+        "to": 33
+      }
+    }
+  ],
+  "summary": {
+    "event_count": 24,
+    "verdict_count": 24,
+    "credential_count": 5,
+    "quarantine_count": 3,
+    "frozen_count": 2,
+    "reject_count": 2,
+    "all_invariants_held": true
+  },
+  "invariant_checks": [
+    {
+      "event_seq": 3,
+      "credential_id": "CR-01",
+      "code": "OK_REREAD",
+      "held": true,
+      "before_hash": "sha256:748efa83a71ed2e4",
+      "after_hash": "sha256:748efa83a71ed2e4"
+    },
+    {
+      "event_seq": 4,
+      "credential_id": "CR-01",
+      "code": "QUARANTINE_CLONE_REVERSED",
+      "held": true,
+      "before_hash": "sha256:748efa83a71ed2e4",
+      "after_hash": "sha256:748efa83a71ed2e4"
+    },
+    {
+      "event_seq": 7,
+      "credential_id": "CR-01-R1",
+      "code": "REJECT_FORBIDDEN_DOWNGRADE",
+      "held": true,
+      "before_hash": "sha256:9c9efdf5cab8e1ab",
+      "after_hash": "sha256:9c9efdf5cab8e1ab"
+    },
+    {
+      "event_seq": 10,
+      "credential_id": "CR-03",
+      "code": "OK_ZERO",
+      "held": true,
+      "before_hash": "sha256:10d774d4bbd488a4",
+      "after_hash": "sha256:10d774d4bbd488a4"
+    },
+    {
+      "event_seq": 11,
+      "credential_id": "CR-03",
+      "code": "QUARANTINE_NEVER_COUNT_POSITIVE",
+      "held": true,
+      "before_hash": "sha256:10d774d4bbd488a4",
+      "after_hash": "sha256:10d774d4bbd488a4"
+    },
+    {
+      "event_seq": 12,
+      "credential_id": "CR-03",
+      "code": "OK_ZERO",
+      "held": true,
+      "before_hash": "sha256:10d774d4bbd488a4",
+      "after_hash": "sha256:10d774d4bbd488a4"
+    },
+    {
+      "event_seq": 14,
+      "credential_id": "CR-04",
+      "code": "PENDING_UNBOUND",
+      "held": true,
+      "before_hash": "sha256:103bb7e571285b4f",
+      "after_hash": "sha256:103bb7e571285b4f"
+    },
+    {
+      "event_seq": 15,
+      "credential_id": "CR-04",
+      "code": "FROZEN_REVIEW",
+      "held": true,
+      "before_hash": "sha256:103bb7e571285b4f",
+      "after_hash": "sha256:103bb7e571285b4f"
+    },
+    {
+      "event_seq": 16,
+      "credential_id": "CR-04",
+      "code": "QUARANTINE_CLONE_NON_ADVANCE",
+      "held": true,
+      "before_hash": "sha256:103bb7e571285b4f",
+      "after_hash": "sha256:103bb7e571285b4f"
+    },
+    {
+      "event_seq": 22,
+      "credential_id": "CR-05-M1",
+      "code": "OPTIONAL_DECREASE_REVIEW",
+      "held": true,
+      "before_hash": "sha256:49f6c7b98b77d415",
+      "after_hash": "sha256:49f6c7b98b77d415"
+    },
+    {
+      "event_seq": 23,
+      "credential_id": "CR-05-M1",
+      "code": "REJECT_UNAUTHORIZED_MIGRATION",
+      "held": true,
+      "before_hash": "sha256:49f6c7b98b77d415",
+      "after_hash": "sha256:49f6c7b98b77d415"
+    }
+  ],
+  "history": {
+    "CR-01": [
+      {
+        "credential_id": "CR-01",
+        "generation": 1,
+        "device_class": "reliable",
+        "bucket_id": "CR-01-g1-b0",
+        "last_counter": 160,
+        "state_hash": "sha256:544cb75fa0b00427"
+      }
+    ],
+    "CR-05": [
+      {
+        "credential_id": "CR-05",
+        "generation": 1,
+        "device_class": "backup_optional",
+        "bucket_id": "CR-05-g1-b0",
+        "last_counter": 12,
+        "state_hash": "sha256:accc47f2afb5b16b"
+      }
+    ]
+  },
+  "final_states": {
+    "CR-01-R1": {
+      "credential_id": "CR-01-R1",
+      "generation": 2,
+      "device_class": "reliable",
+      "bucket_id": "CR-01-g2-b0",
+      "last_counter": null,
+      "archived_buckets": [],
+      "state_hash": "sha256:9c9efdf5cab8e1ab"
+    },
+    "CR-02": {
+      "credential_id": "CR-02",
+      "generation": 1,
+      "device_class": "reliable",
+      "bucket_id": "CR-02-g1-b0",
+      "last_counter": 230,
+      "archived_buckets": [],
+      "state_hash": "sha256:cbc344986498b7b4"
+    },
+    "CR-03": {
+      "credential_id": "CR-03",
+      "generation": 1,
+      "device_class": "never_count",
+      "bucket_id": "CR-03-g1-b0",
+      "last_counter": null,
+      "archived_buckets": [],
+      "state_hash": "sha256:10d774d4bbd488a4"
+    },
+    "CR-04": {
+      "credential_id": "CR-04",
+      "generation": 1,
+      "device_class": "reliable",
+      "bucket_id": "CR-04-g1-b0",
+      "last_counter": 50,
+      "archived_buckets": [],
+      "state_hash": "sha256:103bb7e571285b4f"
+    },
+    "CR-05-M1": {
+      "credential_id": "CR-05-M1",
+      "generation": 2,
+      "device_class": "backup_optional",
+      "bucket_id": "CR-05-g2-mig-T-05",
+      "last_counter": 33,
+      "archived_buckets": [],
+      "state_hash": "sha256:864232cb9637fc21"
+    }
+  },
+  "quarantine_ledger": [
+    {
+      "event_seq": 4,
+      "credential_id": "CR-01",
+      "code": "QUARANTINE_CLONE_REVERSED",
+      "evidence": {
+        "baseline": 135,
+        "observed_counter": 90,
+        "trusted_challenge_seq": 3
+      }
+    },
+    {
+      "event_seq": 11,
+      "credential_id": "CR-03",
+      "code": "QUARANTINE_NEVER_COUNT_POSITIVE",
+      "evidence": {
+        "observed_counter": 7,
+        "required": 0,
+        "device_class": "never_count"
+      }
+    },
+    {
+      "event_seq": 16,
+      "credential_id": "CR-04",
+      "code": "QUARANTINE_CLONE_NON_ADVANCE",
+      "evidence": {
+        "baseline": 50,
+        "observed_counter": 50,
+        "trusted_challenge_seq": 2
+      }
+    }
+  ]
+}

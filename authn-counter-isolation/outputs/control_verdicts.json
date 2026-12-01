@@ -1,0 +1,376 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "K-01": {
+        "event_seq": 1,
+        "credential_id": "K-01",
+        "code": "OK_FIRST",
+        "reason": "首次登记观察，计数 10。",
+        "before_hash": "sha256:e6fc7c424fc9c6b5",
+        "after_hash": "sha256:801d17f9e5dbbcac",
+        "state_mutated": true,
+        "evidence": {
+          "rule": "R2",
+          "fields": {
+            "from": null,
+            "to": 10
+          }
+        },
+        "actual_advance": {
+          "from": null,
+          "to": 10
+        }
+      },
+      "K-02": {
+        "event_seq": 1,
+        "credential_id": "K-02",
+        "code": "OK_ZERO",
+        "reason": "永不计数设备的合法零观察，无推进。",
+        "before_hash": "sha256:ffadf0b5206019f5",
+        "after_hash": "sha256:ffadf0b5206019f5",
+        "state_mutated": false,
+        "evidence": {
+          "rule": "R3",
+          "fields": {
+            "observed_counter": 0
+          }
+        },
+        "actual_advance": null
+      }
+    },
+    {
+      "round": 2,
+      "K-01": {
+        "event_seq": 2,
+        "credential_id": "K-01",
+        "code": "OK_ADVANCE",
+        "reason": "可靠设备严格前进 10 -> 14。",
+        "before_hash": "sha256:801d17f9e5dbbcac",
+        "after_hash": "sha256:b61f070d0f3ad1b4",
+        "state_mutated": true,
+        "evidence": {
+          "rule": "R2",
+          "fields": {
+            "from": 10,
+            "to": 14
+          }
+        },
+        "actual_advance": {
+          "from": 10,
+          "to": 14
+        }
+      },
+      "K-02": {
+        "event_seq": 2,
+        "credential_id": "K-02",
+        "code": "OK_ZERO",
+        "reason": "永不计数设备的合法零观察，无推进。",
+        "before_hash": "sha256:ffadf0b5206019f5",
+        "after_hash": "sha256:ffadf0b5206019f5",
+        "state_mutated": false,
+        "evidence": {
+          "rule": "R3",
+          "fields": {
+            "observed_counter": 0
+          }
+        },
+        "actual_advance": null
+      }
+    },
+    {
+      "round": 3,
+      "K-01": {
+        "event_seq": 3,
+        "credential_id": "K-01",
+        "code": "QUARANTINE_CLONE_REVERSED",
+        "reason": "计数倒退，克隆疑点；断言隔离，状态不变。",
+        "before_hash": "sha256:b61f070d0f3ad1b4",
+        "after_hash": "sha256:b61f070d0f3ad1b4",
+        "state_mutated": false,
+        "evidence": {
+          "rule": "R2",
+          "fields": {
+            "baseline": 14,
+            "observed_counter": 8,
+            "trusted_challenge_seq": 3
+          }
+        },
+        "actual_advance": null
+      },
+      "K-02": {
+        "event_seq": 3,
+        "credential_id": "K-02",
+        "code": "QUARANTINE_NEVER_COUNT_POSITIVE",
+        "reason": "永不计数设备出现正值，矛盾；断言隔离，状态不变。",
+        "before_hash": "sha256:ffadf0b5206019f5",
+        "after_hash": "sha256:ffadf0b5206019f5",
+        "state_mutated": false,
+        "evidence": {
+          "rule": "R3",
+          "fields": {
+            "observed_counter": 5,
+            "required": 0,
+            "device_class": "never_count"
+          }
+        },
+        "actual_advance": null
+      }
+    },
+    {
+      "round": 4,
+      "K-01": {
+        "event_seq": 4,
+        "credential_id": "K-01",
+        "code": "OK_REREAD",
+        "reason": "同一挑战 kc-103 的重读，仅确认原裁决 QUARANTINE_CLONE_REVERSED，不产生第二次推进。",
+        "before_hash": "sha256:b61f070d0f3ad1b4",
+        "after_hash": "sha256:b61f070d0f3ad1b4",
+        "state_mutated": false,
+        "evidence": {
+          "rule": "R4",
+          "fields": {
+            "challenge_id": "kc-103",
+            "original_verdict": "QUARANTINE_CLONE_REVERSED",
+            "counter": 8
+          }
+        },
+        "actual_advance": null
+      },
+      "K-02": {
+        "event_seq": 4,
+        "credential_id": "K-02",
+        "code": "OK_REREAD",
+        "reason": "同一挑战 kc-201 的重读，仅确认原裁决 OK_ZERO，不产生第二次推进。",
+        "before_hash": "sha256:ffadf0b5206019f5",
+        "after_hash": "sha256:ffadf0b5206019f5",
+        "state_mutated": false,
+        "evidence": {
+          "rule": "R4",
+          "fields": {
+            "challenge_id": "kc-201",
+            "original_verdict": "OK_ZERO",
+            "counter": 0
+          }
+        },
+        "actual_advance": null
+      }
+    },
+    {
+      "round": 5,
+      "K-01": {
+        "event_seq": 5,
+        "credential_id": "K-01",
+        "code": "OK_ADVANCE",
+        "reason": "可靠设备严格前进 14 -> 20。",
+        "before_hash": "sha256:b61f070d0f3ad1b4",
+        "after_hash": "sha256:a1054f9426d6e36e",
+        "state_mutated": true,
+        "evidence": {
+          "rule": "R2",
+          "fields": {
+            "from": 14,
+            "to": 20
+          }
+        },
+        "actual_advance": {
+          "from": 14,
+          "to": 20
+        }
+      },
+      "K-02": {
+        "event_seq": 5,
+        "credential_id": "K-02",
+        "code": "REJECT_BAD_SIGNATURE",
+        "reason": "底层签名验证失败（真值输入），断言拒入，不触碰任何状态。",
+        "before_hash": "sha256:ffadf0b5206019f5",
+        "after_hash": "sha256:ffadf0b5206019f5",
+        "state_mutated": false,
+        "evidence": {
+          "rule": "R1",
+          "fields": {
+            "event_seq": 5,
+            "sig_ok": false
+          }
+        },
+        "actual_advance": null
+      }
+    },
+    {
+      "round": 6,
+      "K-01": {
+        "event_seq": 6,
+        "credential_id": "K-01",
+        "code": "QUARANTINE_CLONE_NON_ADVANCE",
+        "reason": "计数未严格前进，克隆疑点；断言隔离，状态不变。",
+        "before_hash": "sha256:a1054f9426d6e36e",
+        "after_hash": "sha256:a1054f9426d6e36e",
+        "state_mutated": false,
+        "evidence": {
+          "rule": "R2",
+          "fields": {
+            "baseline": 20,
+            "observed_counter": 20,
+            "trusted_challenge_seq": 5
+          }
+        },
+        "actual_advance": null
+      },
+      "K-02": {
+        "event_seq": 6,
+        "credential_id": "K-02",
+        "code": "OK_ZERO",
+        "reason": "永不计数设备的合法零观察，无推进。",
+        "before_hash": "sha256:ffadf0b5206019f5",
+        "after_hash": "sha256:ffadf0b5206019f5",
+        "state_mutated": false,
+        "evidence": {
+          "rule": "R3",
+          "fields": {
+            "observed_counter": 0
+          }
+        },
+        "actual_advance": null
+      }
+    }
+  ],
+  "cross_contamination_checks": [
+    {
+      "round": 1,
+      "check": "处理 K-01 事件期间 K-02 状态哈希不变",
+      "held": true
+    },
+    {
+      "round": 1,
+      "check": "处理 K-02 事件期间 K-01 状态哈希不变",
+      "held": true
+    },
+    {
+      "round": 2,
+      "check": "处理 K-01 事件期间 K-02 状态哈希不变",
+      "held": true
+    },
+    {
+      "round": 2,
+      "check": "处理 K-02 事件期间 K-01 状态哈希不变",
+      "held": true
+    },
+    {
+      "round": 3,
+      "check": "处理 K-01 事件期间 K-02 状态哈希不变",
+      "held": true
+    },
+    {
+      "round": 3,
+      "check": "处理 K-02 事件期间 K-01 状态哈希不变",
+      "held": true
+    },
+    {
+      "round": 4,
+      "check": "处理 K-01 事件期间 K-02 状态哈希不变",
+      "held": true
+    },
+    {
+      "round": 4,
+      "check": "处理 K-02 事件期间 K-01 状态哈希不变",
+      "held": true
+    },
+    {
+      "round": 5,
+      "check": "处理 K-01 事件期间 K-02 状态哈希不变",
+      "held": true
+    },
+    {
+      "round": 5,
+      "check": "处理 K-02 事件期间 K-01 状态哈希不变",
+      "held": true
+    },
+    {
+      "round": 6,
+      "check": "处理 K-01 事件期间 K-02 状态哈希不变",
+      "held": true
+    },
+    {
+      "round": 6,
+      "check": "处理 K-02 事件期间 K-01 状态哈希不变",
+      "held": true
+    }
+  ],
+  "invariant_checks": [
+    {
+      "credential_id": "K-01",
+      "event_seq": 3,
+      "code": "QUARANTINE_CLONE_REVERSED",
+      "held": true
+    },
+    {
+      "credential_id": "K-01",
+      "event_seq": 4,
+      "code": "OK_REREAD",
+      "held": true
+    },
+    {
+      "credential_id": "K-01",
+      "event_seq": 6,
+      "code": "QUARANTINE_CLONE_NON_ADVANCE",
+      "held": true
+    },
+    {
+      "credential_id": "K-02",
+      "event_seq": 1,
+      "code": "OK_ZERO",
+      "held": true
+    },
+    {
+      "credential_id": "K-02",
+      "event_seq": 2,
+      "code": "OK_ZERO",
+      "held": true
+    },
+    {
+      "credential_id": "K-02",
+      "event_seq": 3,
+      "code": "QUARANTINE_NEVER_COUNT_POSITIVE",
+      "held": true
+    },
+    {
+      "credential_id": "K-02",
+      "event_seq": 4,
+      "code": "OK_REREAD",
+      "held": true
+    },
+    {
+      "credential_id": "K-02",
+      "event_seq": 5,
+      "code": "REJECT_BAD_SIGNATURE",
+      "held": true
+    },
+    {
+      "credential_id": "K-02",
+      "event_seq": 6,
+      "code": "OK_ZERO",
+      "held": true
+    }
+  ],
+  "final_states": {
+    "K-01": {
+      "credential_id": "K-01",
+      "generation": 1,
+      "device_class": "reliable",
+      "bucket_id": "K-01-g1-b0",
+      "last_counter": 20,
+      "archived_buckets": [],
+      "state_hash": "sha256:a1054f9426d6e36e"
+    },
+    "K-02": {
+      "credential_id": "K-02",
+      "generation": 1,
+      "device_class": "never_count",
+      "bucket_id": "K-02-g1-b0",
+      "last_counter": null,
+      "archived_buckets": [],
+      "state_hash": "sha256:ffadf0b5206019f5"
+    }
+  },
+  "all_independent": true
+}
